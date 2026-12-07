@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#f3ebe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sumaq">
+<title>Sumaq · Precios</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="__ICONO__">
+<link rel="apple-touch-icon" href="icono-180.png">
+<style>
+__FONTS__
+:root{color-scheme:only light;--tierra:#3f2a1e;--sol:#ab7146;--lana:#ede2d0;--arena:#f3ebe0;--papel:#fffaf3;--gris:#7a6555;--mal:#9c3525}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;overflow-wrap:anywhere}
+html{background:var(--arena);scrollbar-color:var(--sol) var(--arena)}
+body{font:400 1rem/1.45 Montserrat,system-ui,sans-serif;color:var(--tierra);padding:16px 14px calc(7.5rem + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;overflow-x:hidden}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15}
+header{text-align:center;margin-bottom:14px}
+header img{width:min(190px,60%);height:auto}
+h1{font-size:1.6rem;margin:4px 0 12px}
+h2{font-size:1.15rem;margin-bottom:10px}
+.card{background:var(--papel);border:1px solid var(--lana);border-radius:18px;padding:16px;margin-bottom:12px}
+.nota{color:var(--gris);font-size:.9rem}
+label,.lb{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input{width:100%;font:600 1.05rem Montserrat,sans-serif;color:var(--tierra);background:#fff;border:1.5px solid var(--lana);border-radius:12px;min-height:48px;padding:10px 12px}
+input:focus,button:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
+button{font:600 1rem Montserrat,sans-serif;color:var(--tierra);background:var(--lana);border:0;border-radius:999px;min-height:48px;padding:10px 16px;cursor:pointer}
+.pri{background:var(--tierra);color:var(--papel)}
+.mal{background:none;color:var(--mal);text-decoration:underline}
+.ancho{width:100%;margin-top:10px}
+.chips,.btns{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.btns button{flex:1 1 auto}
+.chips button[aria-pressed=true]{background:var(--sol);color:#fff}
+.item{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--papel);border:1px solid var(--lana);border-radius:16px;padding:12px 16px;margin-bottom:8px}
+.item>span:first-child{flex:1 1 9rem}
+.item small{display:block;font-weight:400;color:var(--gris)}
+.monto{font:700 1.3rem Fraunces,serif;margin-left:auto}
+.tag{display:inline-block;font-size:.75rem;background:var(--lana);border-radius:99px;padding:1px 8px;margin-left:6px}
+.linea{border:1px solid var(--lana);border-radius:14px;padding:10px;margin-bottom:8px}
+.linea .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.linea .fila input{flex:1 1 6rem}
+.linea .fila button{flex:0 0 auto}
+.res{background:var(--tierra);color:var(--papel);text-align:center}
+.grande{font:700 clamp(1.8rem,13vw,3.4rem) Fraunces,serif;line-height:1.15}
+.det{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:6px 0;border-top:1px solid rgba(237,226,208,.3);text-align:left}
+.det b{margin-left:auto}
+.dos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dos button{flex:1 1 8rem;border-radius:14px;border:2px solid transparent}
+.dos b{display:block;font:700 1.4rem Fraunces,serif}
+.dos button[aria-pressed=true]{background:var(--sol);color:#fff;border-color:#fff}
+.alerta{background:#fbe5df;color:var(--mal);border-radius:12px;padding:10px;margin-top:10px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--lana);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button span{display:block;white-space:nowrap;max-width:100%}
+nav button{background:none;border-radius:12px;padding:4px 1px;font-size:min(.78rem,3.3vw);color:var(--gris)}
+nav button[aria-current=page]{color:var(--tierra);background:var(--lana)}
+nav .mas{justify-self:center;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;background:var(--sol);color:#fff;font-size:30px;line-height:1}
+#hoja{position:fixed;inset:0;background:rgba(63,42,30,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#hoja.ver{display:flex}
+#hoja>div{background:var(--arena);width:100%;max-width:720px;max-height:85vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+#aviso{position:fixed;left:14px;right:14px;bottom:calc(6.5rem + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:var(--sol);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:600;display:none;z-index:20}
+</style>
+</head>
+<body>
+<header><img src="__LOGO__" alt="Sumaq"></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="hoja"><div id="hojaIn"></div></div>
+<div id="aviso" role="status"></div>
+<script>
+const CATS=['Pulsera','Colgante','Tejido','Cuero','Otro'];
+const UNIDADES=['unidades','gramos','metros','cm','cm²'];
+const EJEMPLOS={
+ mats:[
+  {id:'m1',nombre:'Piedras de ojo de tigre (tira)',pago:6000,trae:60,unidad:'unidades',ej:1},
+  {id:'m2',nombre:'Cierre con cadenita',pago:5000,trae:10,unidad:'unidades',ej:1},
+  {id:'m3',nombre:'Lana (ovillo)',pago:4500,trae:100,unidad:'gramos',ej:1}],
+ prods:[
+  {id:'p1',nombre:'Pulsera ojo de tigre',cat:'Pulsera',lineas:[{m:'m1',cant:'15'},{m:'m2',cant:'1'}],extra:0,min:'30',propio:0,ej:1},
+  {id:'p2',nombre:'Bufanda tejida',cat:'Tejido',lineas:[{m:'m3',cant:'200'}],extra:0,min:'240',propio:0,ej:1}]};
+const BASE={mats:[],prods:[],aj:{hora:6000,gastos:'10',ganancia:'30',comision:'8',redondeo:100}};
+const KEY='sumaq-precios-v1';
+let D;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.mats)D={...structuredClone(BASE),...structuredClone(EJEMPLOS)};
+let vista='productos',prod=null,mat=null,conTarjeta=false;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0?n:0};
+const plata=n=>(Math.round(n||0)<0?'-':'')+'$'+Math.abs(Math.round(n||0)).toLocaleString('es-AR');
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){aviso('No se pudo guardar en este dispositivo')}}
+function aviso(t){const a=$('#aviso');a.textContent=t;a.style.display='block';clearTimeout(a.t);a.t=setTimeout(()=>a.style.display='none',2200)}
+const arriba=(n,p)=>Math.ceil(Math.round(n*100)/100/p)*p;
+
+function calcular(p){
+  const a=D.aj;
+  const materiales=p.lineas.reduce((s,l)=>{const m=D.mats.find(x=>x.id===l.m);return s+(m&&num(m.trae)?m.pago/num(m.trae)*num(l.cant):0)},0)+(p.extra||0);
+  const trabajo=num(p.min)/60*a.hora;
+  const gastos=(materiales+trabajo)*num(a.gastos)/100;
+  const costo=materiales+trabajo+gastos;
+  const sugerido=arriba(costo*(1+num(a.ganancia)/100),a.redondeo);
+  const x3=arriba(materiales*3,a.redondeo);
+  const precio=p.propio||(p.modo==='x3'?x3:sugerido);
+  const com=Math.min(num(a.comision),90)/100;
+  return {materiales,trabajo,gastos,costo,sugerido,x3,precio,tarjeta:arriba(precio/(1-com),a.redondeo),ganancia:precio-costo};
+}
+
+const campoPlata=(idc,v)=>`<input id="${idc}" data-plata inputmode="numeric" value="${v?plata(v):''}" placeholder="$0">`;
+const leerPlata=v=>Number(String(v).replace(/\D/g,''))||0;
+const chips=(lista,actual,accion)=>`<div class="chips">${lista.map(o=>`<button data-a="${accion}" data-v="${o}" aria-pressed="${String(o)===String(actual)}">${accion==='redondeo'?plata(o):o}</button>`).join('')}</div>`;
+const ej=x=>x.ej?'<span class="tag">Ejemplo</span>':'';
+const hayEj=()=>[...D.mats,...D.prods].some(x=>x.ej);
+
+const V={
+productos(){
+  return `<h1>Mis productos</h1>
+  ${hayEj()?`<div class="card"><p class="nota">Lo que dice «Ejemplo» tiene números inventados, para probar.</p><button class="ancho" data-a="borrarEj">Borrar los ejemplos</button></div>`:''}
+  ${D.prods.map(p=>{const c=calcular(p);return `<button class="item" data-a="editarProd" data-v="${p.id}"><span>${esc(p.nombre)}${ej(p)}<small>${p.cat} · ganancia ${plata(c.precio-c.materiales-c.gastos)}</small></span><span class="monto">${plata(c.precio)}</span></button>`}).join('')||'<div class="card">Todavía no hay productos. Tocá el botón <b>+</b> para calcular el primero.<button class="ancho" data-a="cargarEj">Cargar los ejemplos</button></div>'}`;
+},
+calcular(){
+  const p=prod;
+  return `<h1>${D.prods.some(x=>x.id===p.id)?'Editar producto':'Calcular un precio'}</h1>
+  <div class="card"><label for="nombre" style="margin-top:0">Qué es</label><input id="nombre" value="${esc(p.nombre)}" placeholder="Ej.: pulsera de cuarzo">
+  <span class="lb">Tipo</span>${chips(CATS,p.cat,'cat')}</div>
+  <div class="card"><h2>1. Materiales que usaste</h2>
+  ${p.lineas.map((l,i)=>{const m=D.mats.find(x=>x.id===l.m);return `<div class="linea"><b>${m?esc(m.nombre):'Material borrado'}</b><div class="fila"><input data-linea="${i}" inputmode="decimal" value="${esc(l.cant)}" placeholder="Cantidad" aria-label="Cantidad"><span>${m?m.unidad:''}</span><button data-a="quitar" data-v="${i}">Quitar</button></div></div>`}).join('')}
+  <button class="ancho" data-a="elegir">Agregar material</button>
+  <label for="extra">Otros materiales (monto suelto)</label>${campoPlata('extra',p.extra)}</div>
+  <div class="card"><h2>2. Tiempo de trabajo</h2><label for="min" style="margin-top:0">Minutos que lleva hacerlo</label><input id="min" inputmode="numeric" value="${esc(p.min)}" placeholder="Ej.: 30"></div>
+  <div class="card res" id="res" aria-live="polite">${resultado()}</div>
+  <div class="card"><label for="propio" style="margin-top:0">Quiero venderlo a otro precio (opcional)</label>${campoPlata('propio',p.propio)}</div>
+  <button class="pri ancho" data-a="guardarProd">Guardar producto</button>
+  ${D.prods.some(x=>x.id===p.id)?'<button class="mal ancho" data-a="borrarProd">Borrar producto</button>':''}`;
+},
+materiales(){
+  return `<h1>Mis materiales</h1><p class="nota" style="margin-bottom:10px">Cargalos como los comprás. Si un precio sube, cambialo acá y se actualizan todos los productos.</p>
+  <button class="pri ancho" data-a="nuevoMat" style="margin:0 0 12px">Nuevo material</button>
+  ${D.mats.map(m=>`<button class="item" data-a="editarMat" data-v="${m.id}"><span>${esc(m.nombre)}${ej(m)}<small>Trae ${esc(m.trae)} ${m.unidad}</small></span><span class="monto">${plata(m.pago)}</span></button>`).join('')}`;
+},
+feria(){
+  return `<h1>Lista para la feria</h1><div class="chips" style="margin-bottom:12px"><button data-a="medio" data-v="0" aria-pressed="${!conTarjeta}">Efectivo o transferencia</button><button data-a="medio" data-v="1" aria-pressed="${conTarjeta}">Tarjeta o QR</button></div>
+  ${CATS.map(cat=>{const l=D.prods.filter(p=>p.cat===cat);return l.length?`<div class="card"><h2>${cat}</h2>${l.map(p=>{const c=calcular(p);return `<div class="item"><span>${esc(p.nombre)}${ej(p)}</span><span class="monto">${plata(conTarjeta?c.tarjeta:c.precio)}</span></div>`}).join('')}</div>`:''}).join('')}`;
+},
+ajustes(){
+  const a=D.aj;
+  return `<h1>Ajustes</h1><div class="card">
+  <label for="hora" style="margin-top:0">Cuánto vale tu hora de trabajo</label>${campoPlata('hora',a.hora)}
+  <label for="gastos">Gastos generales (%)</label><input id="gastos" data-aj inputmode="decimal" value="${esc(a.gastos)}"><p class="nota">Bolsitas, etiquetas, puesto de feria, luz, pegamento.</p>
+  <label for="ganancia">Ganancia (%)</label><input id="ganancia" data-aj inputmode="decimal" value="${esc(a.ganancia)}"><p class="nota">Se suma además de tu hora de trabajo.</p>
+  <label for="comision">Comisión de tarjeta o QR (%)</label><input id="comision" data-aj inputmode="decimal" value="${esc(a.comision)}"><p class="nota">Revisá en tu cuenta cuánto te descuentan y poné ese número.</p>
+  <span class="lb">Redondear los precios hacia arriba de a</span>${chips([50,100,500],a.redondeo,'redondeo')}</div>
+  <div class="card"><h2>Ejemplos</h2><p class="nota">Productos con números inventados, para practicar. No cambian lo que cargaste.</p><button class="ancho" data-a="cargarEj">Cargar los ejemplos</button></div>
+  <div class="card"><h2>Copia de seguridad</h2><p class="nota">Todo se guarda en este celular. Hacé una copia cada tanto.</p>
+  <div class="btns" style="margin-top:10px"><button data-a="exportar">Guardar copia</button><button data-a="importar">Recuperar copia</button></div><input type="file" id="archivo" accept=".json,application/json" hidden></div>`;
+}};
+
+function resultado(){
+  const c=calcular(prod),f=(t,v)=>`<div class="det"><span>${t}</span><b>${plata(v)}</b></div>`;
+  const op=(v,t,n)=>`<button data-a="modo" data-v="${v}" aria-pressed="${!prod.propio&&(prod.modo||'calc')===v}">${t}<b>${plata(n)}</b></button>`;
+  const total=c.precio-c.materiales-c.gastos;
+  return `<p style="margin-bottom:8px">Tocá el precio que vas a usar</p><div class="dos">${op('calc','Calculado',c.sugerido)}${op('x3','Materiales x3',c.x3)}</div>
+  <div>${prod.propio?'Tu precio':'Precio elegido'}</div><div class="grande">${plata(c.precio)}</div><div style="margin-bottom:10px">Con tarjeta o QR: <b>${plata(c.tarjeta)}</b></div>
+  ${f('Materiales',c.materiales)}${f('Gastos generales',c.gastos)}${f('Tu ganancia (incluye tu trabajo)',total)}
+  ${total<0?'<div class="alerta">Con este precio perdés plata.</div>':total<c.trabajo?'<div class="alerta">Con este precio tu hora de trabajo queda por debajo de lo que pusiste en Ajustes.</div>':''}`;
+}
+
+const NAV=[['productos','Productos'],['materiales','Materiales'],['+',''],['feria','Feria'],['ajustes','Ajustes']];
+function render(subir){
+  $('#app').innerHTML=V[vista]();
+  $('#nav').innerHTML=NAV.map(([v,t])=>v==='+'?'<button class="mas" data-a="nuevo" aria-label="Calcular un precio nuevo">+</button>':`<button data-a="ir" data-v="${v}" ${vista===v?'aria-current="page"':''}><span>${t}</span></button>`).join('');
+  ajustarNav();
+  if(subir)scrollTo(0,0);
+}
+function ajustarNav(){document.querySelectorAll('nav span').forEach(e=>{e.style.removeProperty('font-size');const w=e.parentElement.clientWidth-2,n=e.scrollWidth;if(n>w)e.style.setProperty('font-size',(parseFloat(getComputedStyle(e).fontSize)*w/n*.97)+'px','important')})}
+addEventListener('resize',ajustarNav);document.fonts.ready.then(ajustarNav);
+function ir(v){vista=v;if(v==='calcular'&&!prod)prod=nuevoProd();try{history.replaceState(null,'','#'+v)}catch(e){}cerrar();render(true)}
+const nuevoProd=()=>({id:id(),nombre:'',cat:'Pulsera',lineas:[],extra:0,min:'',propio:0});
+function hoja(h){$('#hojaIn').innerHTML=h;$('#hoja').classList.add('ver')}
+function cerrar(){$('#hoja').classList.remove('ver')}
+function hojaMat(){
+  hoja(`<h2>${D.mats.some(x=>x.id===mat.id)?'Editar material':'Nuevo material'}</h2>
+  <label for="mn">Nombre</label><input id="mn" value="${esc(mat.nombre)}" placeholder="Ej.: tira de cuarzo rosa">
+  <label for="mp">Cuánto pagaste</label>${campoPlata('mp',mat.pago)}
+  <label for="mt">Cuánto trae</label><input id="mt" inputmode="decimal" value="${esc(mat.trae)}" placeholder="Ej.: 40">
+  <span class="lb">En qué se mide</span>${chips(UNIDADES,mat.unidad,'unidad')}
+  <button class="pri ancho" data-a="guardarMat">Guardar material</button>
+  ${D.mats.some(x=>x.id===mat.id)?'<button class="mal ancho" data-a="borrarMat">Borrar material</button>':''}
+  <button class="ancho" data-a="cerrar">Cancelar</button>`);
+}
+let pendiente;
+function preguntar(texto,boton,hacer){pendiente=hacer;hoja(`<h2>${texto}</h2><button class="pri ancho" data-a="si">${boton}</button><button class="ancho" data-a="cerrar">Cancelar</button>`)}
+function marcar(b){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function poner(lista,o){const i=lista.findIndex(x=>x.id===o.id);i<0?lista.unshift(o):lista[i]=o}
+let paraProd=false;
+
+const A={
+  ir:v=>ir(v),
+  nuevo(){prod=nuevoProd();ir('calcular')},
+  editarProd(v){prod=structuredClone(D.prods.find(p=>p.id===v));ir('calcular')},
+  modo(v){prod.modo=v;prod.propio=0;$('#propio').value='';$('#res').innerHTML=resultado()},
+  cat(v,b){prod.cat=v;marcar(b)},
+  quitar(v){prod.lineas.splice(+v,1);render()},
+  elegir(){hoja(`<h2>Elegí el material</h2>${D.mats.map(m=>`<button class="item" data-a="sumar" data-v="${m.id}"><span>${esc(m.nombre)}${ej(m)}</span></button>`).join('')}<button class="pri ancho" data-a="nuevoMatAqui">Nuevo material</button><button class="ancho" data-a="cerrar">Cancelar</button>`)},
+  sumar(v){prod.lineas.push({m:v,cant:''});cerrar();render()},
+  guardarProd(){
+    if(!prod.nombre.trim())return aviso('Falta el nombre del producto');
+    delete prod.ej;poner(D.prods,structuredClone(prod));guardar();ir('productos');aviso('Producto guardado')},
+  borrarProd(){preguntar('Borrar este producto?','Borrar',()=>{D.prods=D.prods.filter(p=>p.id!==prod.id);guardar();ir('productos')})},
+  nuevoMat(){paraProd=false;mat={id:id(),nombre:'',pago:0,trae:'',unidad:'unidades'};hojaMat()},
+  nuevoMatAqui(){A.nuevoMat();paraProd=true},
+  editarMat(v){paraProd=false;mat={...D.mats.find(m=>m.id===v)};hojaMat()},
+  unidad(v,b){mat.unidad=v;marcar(b)},
+  guardarMat(){
+    mat.nombre=$('#mn').value.trim();mat.pago=leerPlata($('#mp').value);mat.trae=$('#mt').value.trim();
+    if(!mat.nombre||!mat.pago||!num(mat.trae))return aviso('Completá nombre, precio y cantidad');
+    delete mat.ej;poner(D.mats,mat);guardar();if(paraProd)prod.lineas.push({m:mat.id,cant:''});cerrar();render()},
+  borrarMat(){
+    const usos=D.prods.filter(p=>p.lineas.some(l=>l.m===mat.id)).length;
+    if(usos)return aviso('Se usa en '+usos+' producto(s). Quitalo de ahí primero');
+    preguntar('Borrar este material?','Borrar',()=>{D.mats=D.mats.filter(m=>m.id!==mat.id);guardar();render()})},
+  cerrar,
+  medio(v){conTarjeta=v==='1';render()},
+  redondeo(v,b){D.aj.redondeo=+v;guardar();marcar(b)},
+  si(){cerrar();pendiente()},
+  borrarEj(){preguntar('Borrar los ejemplos?','Borrar',()=>{
+    D.prods=D.prods.filter(p=>!p.ej);
+    D.mats=D.mats.filter(m=>!m.ej||D.prods.some(p=>p.lineas.some(l=>l.m===m.id)));
+    guardar();render()})},
+  cargarEj(){
+    for(const k of ['mats','prods'])for(const x of EJEMPLOS[k])if(!D[k].some(y=>y.id===x.id))D[k].push(structuredClone(x));
+    guardar();ir('productos');aviso('Ejemplos cargados')},
+  exportar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='sumaq-copia-'+new Date().toLocaleDateString('sv')+'.json';a.click()},
+  importar(){$('#archivo').click()}
+};
+
+addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(b)A[b.dataset.a](b.dataset.v,b);else if(e.target.id==='hoja')cerrar();
+});
+addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.plata!==undefined){const n=leerPlata(t.value);t.value=n?plata(n):''}
+  if(t.id==='hora'){D.aj.hora=leerPlata(t.value);guardar()}
+  if(t.dataset.aj!==undefined){D.aj[t.id]=t.value;guardar()}
+  if(vista!=='calcular'||!prod||t.closest('#hoja'))return;
+  if(t.id==='nombre')prod.nombre=t.value;
+  if(t.id==='min')prod.min=t.value;
+  if(t.id==='extra')prod.extra=leerPlata(t.value);
+  if(t.id==='propio')prod.propio=leerPlata(t.value);
+  if(t.dataset.linea!==undefined)prod.lineas[t.dataset.linea].cant=t.value;
+  $('#res').innerHTML=resultado();
+});
+addEventListener('change',e=>{
+  if(e.target.id!=='archivo'||!e.target.files[0])return;
+  e.target.files[0].text().then(t=>{
+    const n=JSON.parse(t);if(!Array.isArray(n.mats)||!Array.isArray(n.prods)||!n.aj)throw 0;
+    preguntar('Se reemplaza lo que hay ahora por la copia','Recuperar copia',()=>{D=n;guardar();ir('productos')})
+  }).catch(()=>aviso('Ese archivo no es una copia válida'));
+});
+const inicial=location.hash.slice(1);
+if(V[inicial]){vista=inicial;if(inicial==='calcular')prod=structuredClone(D.prods[0])||nuevoProd()}
+render();
+try{if(location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>

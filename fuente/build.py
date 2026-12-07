@@ -1,0 +1,11 @@
+import base64,json,shutil,os
+b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
+css=''.join(f"@font-face{{font-family:{n};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(f'node_modules/@fontsource/{n.lower()}/files/{n.lower()}-latin-{w}-normal.woff2')}) format('woff2')}}\n" for n,w in [('Fraunces',700),('Montserrat',400),('Montserrat',600)])
+h=open('src.html').read().replace('__FONTS__',css).replace('__LOGO__','data:image/png;base64,'+b('logo.png')).replace('__ICONO__','data:image/png;base64,'+b('icono-192.png'))
+os.makedirs('app',exist_ok=True); open('app/index.html','w').write(h)
+for s in (180,192,512): shutil.copy(f'icono-{s}.png','app/')
+json.dump({"name":"Sumaq · Precios","short_name":"Sumaq","start_url":"./","display":"standalone","background_color":"#f3ebe0","theme_color":"#f3ebe0","icons":[{"src":f"icono-{s}.png","sizes":f"{s}x{s}","type":"image/png"} for s in (192,512)]},open('app/manifest.webmanifest','w'),ensure_ascii=False)
+open('app/sw.js','w').write("""const C='sumaq-v1';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icono-192.png'])));self.skipWaiting()});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(C).then(c=>c.put(e.request,k));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+""")
