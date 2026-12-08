@@ -11,3 +11,7 @@ self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWi
 """)
 
 shutil.copy('compartir.jpg','app/')
+
+# copia sin planilla, solo para las pruebas de pantallas
+import re as _re
+open('sin.html','w').write(_re.sub(r"const APPS_URL='[^']*';","const APPS_URL='';",open('app/index.html').read()))
