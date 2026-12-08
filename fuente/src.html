@@ -106,15 +106,16 @@ button:active{transform:scale(.96)}
 #inicio{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#24170f;overflow:hidden;clip-path:circle(150% at 50% 42%);animation:salir .55s 1.55s cubic-bezier(.7,0,.25,1) forwards;cursor:pointer}
 #inicio.fuera{animation:salir .3s forwards}
 #inicio img{position:relative;min-width:0;height:auto}
-#inicio .halo{position:absolute;left:50%;top:42%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;background:radial-gradient(circle,rgba(171,113,70,.6),rgba(171,113,70,0) 60%);animation:halo 1.4s ease-out both}
-#inicio .aro{position:absolute;left:50%;top:42%;width:190px;height:190px;margin:-95px 0 0 -95px;border:1.5px solid #ab7146;border-radius:50%;animation:onda 1.2s .45s ease-out both}
-#inicio .i-sol{width:min(150px,40vmin);animation:amanecer 1s cubic-bezier(.2,1.1,.3,1) both}
+#inicio .astro{position:relative;flex:none;width:min(150px,40vmin);aspect-ratio:1}
+#inicio .halo{position:absolute;left:50%;top:50%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;background:radial-gradient(circle,rgba(171,113,70,.6),rgba(171,113,70,0) 60%);animation:halo 1.4s ease-out both}
+#inicio .aro{position:absolute;inset:-12%;border:1.5px solid #ab7146;border-radius:50%;opacity:0;animation:onda 1.1s .45s ease-out}
+#inicio .i-sol{display:block;width:100%;height:100%;object-fit:contain;animation:amanecer 1s cubic-bezier(.2,1.1,.3,1) both}
 #inicio .i-palabra{width:min(230px,66vw);animation:revelar .7s .45s cubic-bezier(.2,.8,.2,1) both}
 #inicio p{position:relative;color:#e3cdb0;font-size:.8rem;text-transform:uppercase;letter-spacing:.22em;text-align:center;padding:0 16px;animation:subir .6s .8s both}
-@keyframes amanecer{from{opacity:0;transform:translateY(90px) rotate(-150deg) scale(.4)}}
+@keyframes amanecer{from{opacity:0;transform:rotate(-150deg) scale(.4)}}
 @keyframes revelar{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(8px)}to{clip-path:inset(0 0 0 0)}}
 @keyframes halo{from{opacity:0;transform:scale(.4)}}
-@keyframes onda{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+@keyframes onda{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
 @keyframes salir{to{clip-path:circle(0% at 50% 42%);visibility:hidden}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#inicio{display:none}}
 #hoja{position:fixed;inset:0;background:rgba(63,42,30,.5);display:none;align-items:flex-end;justify-content:center;z-index:10}
@@ -124,7 +125,7 @@ button:active{transform:scale(.96)}
 </style>
 </head>
 <body>
-<div id="inicio" aria-hidden="true"><div class="halo"></div><div class="aro"></div><img class="i-sol" src="__SOL__" alt=""><img class="i-palabra" src="__PALABRA_CLARA__" alt=""><p>Artesanal &amp; Argentino</p></div>
+<div id="inicio" aria-hidden="true"><div class="astro"><div class="halo"></div><div class="aro"></div><img class="i-sol" src="__SOL__" alt=""></div><img class="i-palabra" src="__PALABRA_CLARA__" alt=""><p>Artesanal &amp; Argentino</p></div>
 <div class="arriba"><header aria-label="Sumaq" role="img"><img class="sol" src="__SOL__" alt=""><img class="palabra" src="__PALABRA__" alt=""></header><button id="engranaje" data-a="ir" data-v="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button></div>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -280,7 +281,7 @@ const V={
 productos(){
   return `<h1>Mis productos</h1>
   ${hayEj()?`<div class="card"><p class="nota">Lo que dice «Ejemplo» tiene números inventados, para probar.</p><button class="ancho" data-a="borrarEj">Borrar los ejemplos</button></div>`:''}
-  ${D.prods.map(p=>{const c=calcular(p);return `<button class="item" data-a="editarProd" data-v="${p.id}">${mini(p)}<span class="txt">${esc(p.nombre)}${ej(p)}<small>${p.cat} · ganancia ${plata(c.precio-c.materiales-c.gastos)}</small></span><span class="monto">${plata(c.precio)}</span></button>`}).join('')||'<div class="card">Todavía no hay productos. Tocá el botón <b>+</b> para calcular el primero.<button class="ancho" data-a="cargarEj">Cargar los ejemplos</button></div>'}`;
+  ${D.prods.map(p=>{const c=calcular(p);return `<button class="item" data-a="editarProd" data-v="${p.id}">${mini(p)}<span class="txt">${esc(p.nombre)}${ej(p)}<small>${p.cat} · ganancia ${plata(c.precio-c.materiales-c.gastos)}</small></span><span class="monto">${plata(c.precio)}</span></button>`}).join('')||'<div class="card">Todavía no hay productos. Tocá el botón <b>+</b> para calcular el primero.</div>'}`;
 },
 calcular(){
   const p=prod;
