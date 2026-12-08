@@ -1,6 +1,6 @@
 /**
  * SUMAQ · Precios — guarda en esta planilla lo que se carga en la app.
- * Las pestañas "Productos" y "Materiales" son solo para mirar: se reescriben solas.
+ * Las pestañas "Productos", "Materiales" y "Contactos" son solo para mirar: se reescriben solas.
  */
 const CLAVE = 'PONER-CLAVE';
 const TROZO = 40000;
@@ -9,6 +9,7 @@ const TROZO = 40000;
 function preparar() {
   hoja_('Productos');
   hoja_('Materiales');
+  hoja_('Contactos');
   hoja_('_datos').hideSheet();
   Logger.log('Listo. Clave para escribir en la app: ' + CLAVE);
 }
@@ -17,6 +18,8 @@ function doPost(e) {
   let pedido;
   try { pedido = JSON.parse(e.postData.contents); } catch (err) { return responder_({ error: 'pedido' }); }
   if (pedido.clave !== CLAVE) return responder_({ error: 'clave' });
+
+  if (pedido.accion === 'fotos') return responder_(fotos_(pedido));
 
   const candado = LockService.getScriptLock();
   candado.waitLock(20000);
@@ -31,13 +34,39 @@ function doPost(e) {
     }
     if (pedido.base === actual.rev) return responder_({ rev: escribir_(nuevos, actual.rev) });
 
-    // Dos celulares cambiaron cosas: se juntan, sin perder productos ni materiales.
+    // Dos celulares cambiaron cosas: se juntan, sin perder nada de lo cargado.
     const juntos = {
       mats: juntar_(actual.datos.mats, nuevos.mats),
       prods: juntar_(actual.datos.prods, nuevos.prods),
+      contactos: juntar_(actual.datos.contactos || [], nuevos.contactos || []),
       aj: pedido.base === null ? actual.datos.aj : nuevos.aj
     };
     return responder_({ rev: escribir_(juntos, actual.rev), datos: juntos });
+  } finally {
+    candado.releaseLock();
+  }
+}
+
+/** Fotos: una por fila en la pestaña oculta "_fotos". */
+function fotos_(pedido) {
+  const candado = LockService.getScriptLock();
+  candado.waitLock(20000);
+  try {
+    let h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('_fotos');
+    if (!h) { h = hoja_('_fotos'); h.hideSheet(); }
+    const filas = h.getLastRow();
+    const ids = filas ? h.getRange(1, 1, filas, 1).getValues().map(function (f) { return String(f[0]); }) : [];
+    const s = pedido.subir;
+    if (s && /^f[a-z0-9]+$/.test(s.id) && String(s.data).indexOf('data:image/') === 0 && s.data.length < 50000 && ids.indexOf(s.id) < 0) {
+      h.getRange(filas + 1, 1, 1, 2).setValues([[s.id, s.data]]);
+      ids.push(s.id);
+    }
+    const fotos = {};
+    (pedido.pedir || []).slice(0, 8).forEach(function (id) {
+      const i = ids.indexOf(id);
+      if (i >= 0) fotos[id] = String(h.getRange(i + 1, 2, 1, 1).getValues()[0][0]);
+    });
+    return { tienen: ids, fotos: fotos };
   } finally {
     candado.releaseLock();
   }
@@ -74,6 +103,7 @@ function escribir_(datos, revAnterior) {
   if (datos.tabla) {
     tabla_('Productos', ['Producto', 'Tipo', 'Precio', 'Con tarjeta o QR', 'Materiales', 'Ganancia', 'Minutos'], datos.tabla.prods);
     tabla_('Materiales', ['Material', 'Pagado', 'Trae', 'Unidad'], datos.tabla.mats);
+    if (datos.tabla.contactos) tabla_('Contactos', ['Nombre', 'Teléfono', 'Observaciones'], datos.tabla.contactos);
   }
   return rev;
 }
